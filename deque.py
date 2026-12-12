@@ -58,7 +58,24 @@ def isPalidrom(myString):
         if tmp1 != tmp2:
             return False
     return True        
-  
+
+#7.3.* Напишите функцию, которая с помощью deque проверяет, является ли некоторая строка палиндромом (читается одинаково слева направо и справа налево).
+
+def isPalidrom(myString):
+    if len(myString) == 0:
+        return True
+    tempDeque = Deque()
+    for i in range(len(myString)):
+        if myString[i] == ' ':
+            continue
+        tempDeque.addTail(myString[i])
+    while tempDeque.size() > 1:
+        tmp1 = tempDeque.removeTail()
+        tmp2 = tempDeque.removeFront()
+        if tmp1 != tmp2:
+            return False
+    return True 
+
   
   
 #7.4.* Напишите метод, который возвращает минимальный элемент деки за O(1).
@@ -114,20 +131,39 @@ class Deque:
         return self.min_elem_tail
         
         
-#7.3.* Напишите функцию, которая с помощью deque проверяет, является ли некоторая строка палиндромом (читается одинаково слева направо и справа налево).
-
-def isPalidrom(myString):
-    if len(myString) == 0:
-        return True
-    tempDeque = Deque()
-    for i in range(len(myString)):
-        if myString[i] == ' ':
-            continue
-        tempDeque.addTail(myString[i])
-    while tempDeque.size() > 1:
-        tmp1 = tempDeque.removeTail()
-        tmp2 = tempDeque.removeFront()
-        if tmp1 != tmp2:
-            return False
-    return True        
+       
   
+#7.5.* Реализуйте двустороннюю очередь с помощью динамического массива. 
+#Методы добавления и удаления элементов с обоих концов деки 
+#должны работать за амортизированное время o(1).
+class Deque:
+    def __init__(self):
+        self.deque_head = []
+        self.deque_tail = []
+
+    def addFront(self, item):
+        self.deque_head.append(item)
+
+    def addTail(self, item):
+        self.deque_tail.append(item)
+
+    def removeFront(self):
+        if self.size() == 0:
+            return None
+        if len(self.deque_head) == 0:
+            self.deque_head = self.deque_tail[:(len(self.deque_tail) + 1) // 2]
+            self.deque_head.reverse()
+            self.deque_tail = self.deque_tail[(len(self.deque_tail) + 1) // 2:len(self.deque_tail)]
+        return self.deque_head.pop()
+
+    def removeTail(self):
+        if self.size() == 0:
+            return None
+        if len(self.deque_tail) == 0:
+            self.deque_tail = self.deque_head[:(len(self.deque_head) + 1) // 2]
+            self.deque_tail.reverse()
+            self.deque_head = self.deque_head[(len(self.deque_head) + 1) // 2:]
+        return self.deque_tail.pop()
+
+    def size(self):
+        return len(self.deque_head) + len(self.deque_tail)  
