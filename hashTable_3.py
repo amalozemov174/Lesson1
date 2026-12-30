@@ -2,21 +2,7 @@ import unittest
 from hashTable import HashTable
 
 class HashTableTests(unittest.TestCase):
-    
-    def hashTableToList(self, myHashTable):
-        res = []
-        while node is not None:
-            res.append(node.value)
-            node = node.next
-        return res
-    
-    def nodesListToValues(self, nodesList):
-        res = []
-        for n in nodesList:     
-            res.append(n.value)
-        return res
-
-    
+        
     #1.1 delete one element
     def test_delete_middle(self):
         n1 = Node(1)
