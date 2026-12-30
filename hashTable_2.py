@@ -127,3 +127,64 @@ class HashTable:
         return None
          
 #5.* Организуйте ddos-атаку на вашу исходную хэш-таблицу -- с помощью специально сгенерированных ключей, вызывающих большое число коллизий. Затем модифицируйте хэш-таблицу для защиты от таких атак (например, посолите).		 
+#5.* Организуйте ddos-атаку на вашу исходную хэш-таблицу 
+#-- с помощью специально сгенерированных ключей, 
+#вызывающих большое число коллизий. 
+#Затем модифицируйте хэш-таблицу для защиты от таких атак 
+#(например, посолите).
+import random
+class HashTable:
+    
+    def __init__(self, sz, stp):
+        self.size = sz
+        self.step = stp
+        self.slots = [None] * self.size
+        self.salt = random.randint(1, 999999)
+
+    def hash_fun(self, value):
+        sums = self.salt
+        value_b = value.encode("utf-8")        
+        for i in range(len(value_b)):
+            sums = (sums * 15) + value_b[i]
+        return sums % self.size
+
+    def seek_slot(self, value):
+        if self.slots[self.hash_fun(value)] == None:
+            return self.hash_fun(value)
+        count = 0
+        index = self.hash_fun(value)
+        while count < self.size:
+            count += 1
+            index += self.step
+            if self.slots[index % self.size] == None:
+                return index % self.size
+        return None
+
+    def put(self, value):
+        tmp = self.seek_slot(value)
+        if tmp == None:
+            return None
+        self.slots[tmp] = value     
+        return tmp
+
+    def find(self, value):
+        if self.slots[self.hash_fun(value)] == value:
+            return self.hash_fun(value)
+        count = 0
+        index = self.hash_fun(value)
+        while count < self.size:
+            count += 1
+            index += self.step
+            if self.slots[index % self.size] == value:
+                return index % self.size
+        return None
+
+def ddos_hash(myHashTable):
+    ddos_arr = []
+    for i in range(1, myHashTable.size + 1):
+        ddos_arr.append('d' * (i * myHashTable.size))
+    for i in range(len(ddos_arr)):
+        myHashTable.put(ddos_arr[i]) 
+        
+ht = HashTable(17, 3)
+ddos_hash(ht)
